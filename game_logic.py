@@ -118,3 +118,19 @@ def _clear_screen() -> None:
 def get_random_word() -> str:
     """Select a random word from the list."""
     return WORDS[randint(0, len(WORDS) - 1)]
+
+
+def _get_ab_choice(prompt: str, opt_a: str, opt_b: str) -> bool:
+    """Ask user to choose between opt_a and opt_b.
+
+    Returns True for opt_a,
+    returns False for opt_b.
+    """
+    while True:
+        choice = input(prompt).strip()
+        if choice not in (opt_a, opt_b):
+            print(f'Choose "{opt_a}" or "{opt_b}": ')
+        else:
+            break
+
+    return choice == opt_a
