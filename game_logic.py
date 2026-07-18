@@ -53,6 +53,8 @@ def play_game() -> None:
             break
     if not user_won:
         print("You lost and killed the Snowman.")
+    if _get_ab_choice("Do you want to play again? (Yes) or (N)o", "Y", "N"):
+        play_game()
 
 
 def _check_guess(
