@@ -5,7 +5,6 @@ from random import randint
 
 from ascii_art import STAGES
 from game_config import WORDS
-from game_logic import display_game_state, get_random_word
 
 
 def play_game() -> None:
