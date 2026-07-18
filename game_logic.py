@@ -3,8 +3,24 @@
 
 from random import randint
 
-from ascii_art_stages import STAGES
+from ascii_art import STAGES
 from game_config import WORDS
+from game_logic import display_game_state, get_random_word
+
+
+def play_game() -> None:
+    """Start the game, orchestrate the flow."""
+    secret_word = get_random_word()
+    guessed_letters = []
+    mistakes = 0
+
+    print("Welcome to Snowman Meltdown!")
+    # For now, display the initial game state.
+    display_game_state(mistakes, secret_word, guessed_letters)
+
+    # Prompt user for one guess (logic to be enhanced later)
+    guess = input("Guess a letter: ").lower()
+    print("You guessed:", guess)
 
 
 def display_game_state(
