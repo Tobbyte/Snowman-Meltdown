@@ -79,6 +79,10 @@ def _clear_lines(num_lines: int) -> None:
         print("\033[F\033[K", end="")
 
 
+def _clear_screen() -> None:
+    print("\033[2J\033[H", end="")
+
+
 def get_random_word() -> str:
     """Select a random word from the list."""
     return WORDS[randint(0, len(WORDS) - 1)]
