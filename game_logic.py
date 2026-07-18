@@ -24,6 +24,14 @@ def play_game() -> None:
         guessed_letters.append(guess)
         display_game_state(mistakes, secret_word, guessed_letters)
 
+def _check_guess(
+    guess: str,
+    guessed_letters: list[str],
+    secret_word: str,
+) -> bool:
+    return guess in secret_word and secret_word.count(
+        guess,
+    ) > guessed_letters.count(guess)
 
 def _get_guess_from_user() -> str:
     while True:
