@@ -72,8 +72,11 @@ def display_game_state(
             display_word += letter + " "
         else:
             display_word += "_ "
-    print("Word: ", display_word)
-    print("\n")
+
+def _clear_lines(num_lines: int) -> None:
+    # delete last num_lines lines from terminal
+    for _ in range(num_lines):
+        print("\033[F\033[K", end="")
 
 
 def get_random_word() -> str:
