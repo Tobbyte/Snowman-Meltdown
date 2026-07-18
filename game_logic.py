@@ -12,14 +12,17 @@ def play_game() -> None:
     secret_word = get_random_word()
     guessed_letters = []
     mistakes = 0
+    mistake_limit = len(secret_word)
 
     print("Welcome to Snowman Meltdown!")
     # For now, display the initial game state.
     display_game_state(mistakes, secret_word, guessed_letters)
 
-    # Prompt user for one guess (logic to be enhanced later)
-    guess = _get_guess_from_user()
-    print("You guessed:", guess)
+    while len(guessed_letters) < mistake_limit:
+        guess = _get_guess_from_user()
+        print("You guessed:", guess)
+        guessed_letters.append(guess)
+        display_game_state(mistakes, secret_word, guessed_letters)
 
 
 def _get_guess_from_user() -> str:
