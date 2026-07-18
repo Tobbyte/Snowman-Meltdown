@@ -51,9 +51,8 @@ def _check_win(secret_word: str, guessed_letters: list[str]) -> bool:
 def _get_guess_from_user() -> str:
     while True:
         guess = input("Guess a letter: ").lower()
-        # TBD: narrow to characters only?
-        if len(guess) != 1:
-            print("Input a single character.")
+        if len(guess) != 1 or not guess.isalpha():
+            print("Input a single alphabetical character.")
             continue
         return guess
 
