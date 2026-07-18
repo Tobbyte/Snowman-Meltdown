@@ -33,6 +33,9 @@ def _check_guess(
         guess,
     ) > guessed_letters.count(guess)
 
+def _check_win(secret_word: str, guessed_letters: list[str]) -> bool:
+    return set(secret_word).issubset(set(guessed_letters))
+
 def _get_guess_from_user() -> str:
     while True:
         guess = input("Guess a letter: ").lower()
