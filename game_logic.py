@@ -18,11 +18,23 @@ def play_game() -> None:
     # For now, display the initial game state.
     display_game_state(mistakes, secret_word, guessed_letters)
 
-    while len(guessed_letters) < mistake_limit:
+    user_won = False
+
+    while guesses_left > 0 and not _check_win(secret_word, guessed_letters):
         guess = _get_guess_from_user()
         print("You guessed:", guess)
+        guessed_right = _check_guess(guess, guessed_letters, secret_word)
+        mistakes += 0 if guessed_right else 1
+        guesses_left -= 0 if guessed_right else 1
         guessed_letters.append(guess)
         display_game_state(mistakes, secret_word, guessed_letters)
+        if _check_win(secret_word, guessed_letters):
+            print("You win! Snowman may live until next Spring.")
+            user_won = True
+            break
+    if not user_won:
+        print("You lost and killed the Snowman.")
+
 
 def _check_guess(
     guess: str,
