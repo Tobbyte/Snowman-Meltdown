@@ -12,7 +12,7 @@ def play_game() -> None:
     secret_word = get_random_word()
     guessed_letters = []
     mistakes = 0
-    mistake_limit = max(len(secret_word), len(STAGES))
+    guesses_left = max(len(secret_word), len(STAGES) - 1)
 
     print("Welcome to Snowman Meltdown!")
     # For now, display the initial game state.
