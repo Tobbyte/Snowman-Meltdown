@@ -3,15 +3,7 @@
 Main entry point and orchestrator.
 """
 
-import random
-
-# List of secret words
-WORDS = ["python", "git", "github", "snowman", "meltdown"]
-
-
-def get_random_word():
-    """Selects a random word from the list."""
-    return WORDS[random.randint(0, len(WORDS) - 1)]
+from game_handlers import get_random_word
 
 
 def play_game():
