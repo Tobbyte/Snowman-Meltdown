@@ -2,4 +2,4 @@
 
 # List of secret words
 # just for now.
-WORDS = ["python", "git", "github", "snowman", "meltdown"]
+WORDS: list[str] = ["python", "git", "github", "snowman", "meltdown"]

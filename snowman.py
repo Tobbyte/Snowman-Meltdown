@@ -6,7 +6,8 @@ Main entry point and orchestrator.
 from game_handlers import display_game_state, get_random_word
 
 
-def play_game():
+def play_game() -> None:
+    """Start the game, orchestrate the flow."""
     secret_word = get_random_word()
     guessed_letters = []
     mistakes = 0
