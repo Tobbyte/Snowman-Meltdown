@@ -1,6 +1,7 @@
 # ruff: noqa: S311
 """Core game logic: guess tracking, art output."""
 
+import time
 from random import randint
 
 from ascii_art import STAGES
@@ -9,25 +10,43 @@ from game_config import WORDS
 
 def play_game() -> None:
     """Start the game, orchestrate the flow."""
+    _clear_screen()
+    print("\n\n")  # spacing
+
     secret_word = get_random_word()
     guessed_letters = []
     mistakes = 0
     guesses_left = max(len(secret_word), len(STAGES) - 1)
+    user_won = False
 
     print("Welcome to Snowman Meltdown!")
-    # For now, display the initial game state.
-    display_game_state(mistakes, secret_word, guessed_letters)
 
-    user_won = False
+    lines_printed = 1 + display_game_state(
+        mistakes,
+        secret_word,
+        guessed_letters,
+    )
 
     while guesses_left > 0 and not _check_win(secret_word, guessed_letters):
         guess = _get_guess_from_user()
-        print("You guessed:", guess)
-        guessed_right = _check_guess(guess, guessed_letters, secret_word)
+
+        guessed_right = _check_guess(
+            guess,
+            guessed_letters,
+            secret_word,
+        )
+
         mistakes += 0 if guessed_right else 1
         guesses_left -= 0 if guessed_right else 1
+
         guessed_letters.append(guess)
-        display_game_state(mistakes, secret_word, guessed_letters)
+
+        lines_printed = 1 + display_game_state(
+            mistakes,
+            secret_word,
+            guessed_letters,
+            lines_printed,
+        )
         if _check_win(secret_word, guessed_letters):
             print("You win! Snowman may live until next Spring.")
             user_won = True
@@ -45,14 +64,18 @@ def _check_guess(
         guess,
     ) > guessed_letters.count(guess)
 
+
 def _check_win(secret_word: str, guessed_letters: list[str]) -> bool:
     return set(secret_word).issubset(set(guessed_letters))
+
 
 def _get_guess_from_user() -> str:
     while True:
         guess = input("Guess a letter: ").lower()
         if len(guess) != 1 or not guess.isalpha():
             print("Input a single alphabetical character.")
+            sleeping = time.sleep(0.8)
+            _clear_lines(2)
             continue
         return guess
 
@@ -61,10 +84,9 @@ def display_game_state(
     mistakes: int,
     secret_word: str,
     guessed_letters: list[str],
-) -> None:
+    previous_printed_lines: int = 0,
+) -> int:
     """Display the snowman stage for the current number of mistakes."""
-    print(STAGES[mistakes])
-
     # Build a display version of the secret word.
     display_word = ""
     for letter in secret_word:
@@ -72,6 +94,16 @@ def display_game_state(
             display_word += letter + " "
         else:
             display_word += "_ "
+
+    output = (
+        # current_stage_lines * "\n"
+        f"{STAGES[mistakes]}\nWord: {display_word}"
+    )
+    if previous_printed_lines:
+        _clear_lines(previous_printed_lines)
+    print(output)
+    return output.count("\n") + 1
+
 
 def _clear_lines(num_lines: int) -> None:
     # delete last num_lines lines from terminal
