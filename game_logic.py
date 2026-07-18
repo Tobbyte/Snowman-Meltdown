@@ -18,8 +18,18 @@ def play_game() -> None:
     display_game_state(mistakes, secret_word, guessed_letters)
 
     # Prompt user for one guess (logic to be enhanced later)
-    guess = input("Guess a letter: ").lower()
+    guess = _get_guess_from_user()
     print("You guessed:", guess)
+
+
+def _get_guess_from_user() -> str:
+    while True:
+        guess = input("Guess a letter: ").lower()
+        # TBD: narrow to characters only?
+        if len(guess) != 1:
+            print("Input a single character.")
+            continue
+        return guess
 
 
 def display_game_state(
