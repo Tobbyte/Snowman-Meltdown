@@ -6,7 +6,13 @@ from random import choice
 
 from ascii_art import STAGES
 from game_config import TEXT_PADDING_LEFT, WORDS
-from helpers import clear_before_draw, clear_lines, clear_screen, get_ab_choice
+from helpers import (
+    clear_before_draw,
+    clear_lines,
+    clear_screen,
+    draw_wait_clear,
+    get_ab_choice,
+)
 
 
 def play_game() -> None:
