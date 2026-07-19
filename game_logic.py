@@ -1,5 +1,10 @@
 # ruff: noqa: S311
-"""Core game logic: guess tracking, art output."""
+"""Core game logic: guess tracking, art output.
+
+Version 1.0. <- submitted
+
+ ~ Made with ❤️ and without ai or code completion (except intelliSense) ~
+"""
 
 from random import choice
 
