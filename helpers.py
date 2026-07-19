@@ -33,13 +33,13 @@ def get_ab_choice(prompt: str, opt_a: str, opt_b: str) -> bool:
     returns False for opt_b.
     """
     while True:
-        choice = input(prompt).strip()
-        if choice not in (opt_a, opt_b):
+        user_choice = input(prompt).strip()
+        if user_choice not in (opt_a, opt_b):
             print(TEXT_PADDING_LEFT + f'Choose "{opt_a}" or "{opt_b}": ')
         else:
             break
 
-    return choice == opt_a
+    return user_choice == opt_a
 
 
 def draw_wait_clear(
