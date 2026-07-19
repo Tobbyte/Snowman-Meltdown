@@ -14,7 +14,7 @@ def draw_intro() -> None:
     clear_lines(INTRO[0].count("\n") + 1)
     for stage in INTRO[1:5]:
         draw_wait_clear(stage, 0.8)
-    draw_wait_clear(stage, 0.8)
+
     for stage in INTRO[5:9]:
         draw_wait_clear(stage, 0.9)
     draw_wait_clear(INTRO[9], 1.8)
