@@ -19,7 +19,7 @@ def play_game() -> None:
     guesses_left = len(STAGES) - 1
     user_won = False
     _draw_intro()
-    print("Welcome to Snowman Meltdown!")
+    print(TEXT_PADDING_LEFT + "Welcome to Snowman Meltdown!")
 
     lines_printed = 1 + display_game_state(
         mistakes,
@@ -42,7 +42,10 @@ def play_game() -> None:
         guessed_letters.append(guess)
 
         if _check_win(secret_word, guessed_letters):
-            print("You win! Snowman may live until next Spring.")
+            print(
+                TEXT_PADDING_LEFT
+                + "You win! Snowman may live until next Spring.",
+            )
             user_won = True
             break
 
@@ -54,8 +57,12 @@ def play_game() -> None:
         )
 
     if not user_won:
-        print("You lost and killed the Snowman.")
-    if _get_ab_choice("Do you want to play again? (Yes) or (N)o", "Y", "N"):
+        print(TEXT_PADDING_LEFT + "You lost and killed the Snowman.")
+    if _get_ab_choice(
+        TEXT_PADDING_LEFT + "Do you want to play again? (Yes) or (N)o",
+        "Y",
+        "N",
+    ):
         play_game()
 
 
@@ -75,9 +82,9 @@ def _check_win(secret_word: str, guessed_letters: list[str]) -> bool:
 
 def _get_guess_from_user() -> str:
     while True:
-        guess = input("Guess a letter: ").lower()
+        guess = input(TEXT_PADDING_LEFT + "Guess a letter: ").lower()
         if len(guess) != 1 or not guess.isalpha():
-            print("Input a single alphabetical character.")
+            print(TEXT_PADDING_LEFT + "Input a single alphabetical character.")
             sleeping = time.sleep(0.8)
             _clear_lines(2)
             continue
@@ -120,8 +127,7 @@ def display_game_state(
             display_word += "_ "
 
     output = (
-        # current_stage_lines * "\n"
-        f"{STAGES[mistakes]}\nWord: {display_word}"
+        f"{STAGES[mistakes]}\n" + TEXT_PADDING_LEFT + f"Word: {display_word}\n"
     )
     if previous_printed_lines:
         _clear_lines(previous_printed_lines)
@@ -153,7 +159,7 @@ def _get_ab_choice(prompt: str, opt_a: str, opt_b: str) -> bool:
     while True:
         choice = input(prompt).strip()
         if choice not in (opt_a, opt_b):
-            print(f'Choose "{opt_a}" or "{opt_b}": ')
+            print(TEXT_PADDING_LEFT + f'Choose "{opt_a}" or "{opt_b}": ')
         else:
             break
 
