@@ -19,8 +19,6 @@ def play_game() -> None:
     guesses_left = len(STAGES) - 1
     user_won = False
 
-    _draw_intro()
-
     print(TEXT_PADDING_LEFT + "Welcome to Snowman Meltdown!")
 
     # count the lines printed in each run for clearing
@@ -102,7 +100,7 @@ def _get_guess_from_user() -> str:
         return guess
 
 
-def _draw_intro() -> None:
+def draw_intro() -> None:
     """Draw an ascii art intro sequence."""
     print(INTRO[0])
     _ = input(
