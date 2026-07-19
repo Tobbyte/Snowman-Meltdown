@@ -2,7 +2,7 @@
 """Core game logic: guess tracking, art output."""
 
 import time
-from random import randint
+from random import choice
 
 from ascii_art import INTRO, STAGES
 from game_config import TEXT_PADDING_LEFT, WORDS
@@ -159,7 +159,7 @@ def _clear_screen() -> None:
 
 def get_random_word() -> str:
     """Select a random word from the list."""
-    return WORDS[randint(0, len(WORDS) - 1)]
+    return choice(WORDS)
 
 
 def _get_ab_choice(prompt: str, opt_a: str, opt_b: str) -> bool:
