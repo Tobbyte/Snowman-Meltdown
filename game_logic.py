@@ -18,9 +18,12 @@ def play_game() -> None:
     mistakes = 0
     guesses_left = len(STAGES) - 1
     user_won = False
+
     _draw_intro()
+
     print(TEXT_PADDING_LEFT + "Welcome to Snowman Meltdown!")
 
+    # count the lines printed in each run for clearing
     lines_printed = 1 + display_game_state(
         mistakes,
         secret_word,
@@ -71,16 +74,23 @@ def _check_guess(
     guessed_letters: list[str],
     secret_word: str,
 ) -> bool:
+    """Check the guessed letter.
+
+    Returns True if letter is guessed less times
+    as it's appearances in the word.
+    """
     return guess in secret_word and secret_word.count(
         guess,
     ) > guessed_letters.count(guess)
 
 
 def _check_win(secret_word: str, guessed_letters: list[str]) -> bool:
+    """Check if all letters have been guessed."""
     return set(secret_word).issubset(set(guessed_letters))
 
 
 def _get_guess_from_user() -> str:
+    """Get guess from user."""
     while True:
         guess = input(TEXT_PADDING_LEFT + "Guess a letter: ").lower()
         if len(guess) != 1 or not guess.isalpha():
@@ -92,6 +102,7 @@ def _get_guess_from_user() -> str:
 
 
 def _draw_intro() -> None:
+    """Draw an ascii art intro sequence."""
     print(INTRO[0])
     _ = input(
         TEXT_PADDING_LEFT + "WELCOME! Press Enter to beginn the battle! ",
@@ -106,6 +117,7 @@ def _draw_intro() -> None:
 
 
 def _draw_wait_clear(output: str, wait: float) -> None:
+    """Print and wait and clear output."""
     print(output)
     time.sleep(wait)
     _clear_lines(output.count("\n") + 1)
@@ -136,7 +148,7 @@ def display_game_state(
 
 
 def _clear_lines(num_lines: int) -> None:
-    # delete last num_lines lines from terminal
+    """Delete last num_lines lines from output."""
     for _ in range(num_lines):
         print("\033[F\033[K", end="")
 
