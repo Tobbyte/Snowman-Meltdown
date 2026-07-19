@@ -4,7 +4,17 @@
 from random import choice
 
 from ascii_art import STAGES
-from game_config import TEXT_PADDING_LEFT, WORDS
+from game_config import (
+    GUESS_PROMPT,
+    INVALID_INPUT_MESSAGE,
+    LOOSE_MESSAGE,
+    PLAY_AGAIN_MESSAGE,
+    TEXT_PADDING_LEFT,
+    WELCOME_MESSAGE,
+    WIN_MESSAGE,
+    WORD_DISPLAY_OUTPUT,
+    WORDS,
+)
 from helpers import (
     clear_before_draw,
     clear_screen,
@@ -24,7 +34,7 @@ def play_game() -> None:
     guesses_left = len(STAGES) - 1
     user_won = False
 
-    print(TEXT_PADDING_LEFT + "Welcome to Snowman Meltdown!")
+    print(TEXT_PADDING_LEFT + WELCOME_MESSAGE)
 
     # count the lines printed in each run for clearing
     render_output = _get_render_output(
@@ -57,18 +67,15 @@ def play_game() -> None:
 
         if _check_win(secret_word, guessed_letters):
             print(
-                TEXT_PADDING_LEFT
-                + "You win! Snowman may live until next Spring.",
+                TEXT_PADDING_LEFT + WIN_MESSAGE,
             )
             user_won = True
             break
 
     if not user_won:
-        print(TEXT_PADDING_LEFT + "You lost and killed the Snowman.")
+        print(TEXT_PADDING_LEFT + LOOSE_MESSAGE)
 
-    yesno_prompt = (
-        TEXT_PADDING_LEFT + "Do you want to play again? (Yes) or (N)o"
-    )
+    yesno_prompt = "\n" + TEXT_PADDING_LEFT + PLAY_AGAIN_MESSAGE
     if get_ab_choice(yesno_prompt, "Y", "N"):
         # deliberately not clearing screen to not look frozen
         play_game()
@@ -97,11 +104,9 @@ def _check_win(secret_word: str, guessed_letters: list[str]) -> bool:
 def _get_guess_from_user() -> str:
     """Get guess from user."""
     while True:
-        guess = input(TEXT_PADDING_LEFT + "Guess a letter: ").lower()
+        guess = input(TEXT_PADDING_LEFT + GUESS_PROMPT).lower()
         if len(guess) != 1 or not guess.isalpha():
-            prompt = (
-                TEXT_PADDING_LEFT + "Input a single alphabetical character."
-            )
+            prompt = TEXT_PADDING_LEFT + INVALID_INPUT_MESSAGE
             draw_wait_clear(prompt, 0.8, 1)
             continue
         return guess
@@ -122,7 +127,11 @@ def _get_render_output(
             display_word += "_ "
 
     return (
-        f"{STAGES[mistakes]}\n" + TEXT_PADDING_LEFT + f"Word: {display_word}\n"
+        f"{STAGES[mistakes]}\n"
+        + TEXT_PADDING_LEFT
+        + WORD_DISPLAY_OUTPUT
+        + display_word
+        + "\n"
     )
 
 
