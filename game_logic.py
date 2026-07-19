@@ -123,7 +123,11 @@ def _draw_wait_clear(output: str, wait: float) -> None:
     _clear_lines(output.count("\n") + 1)
 
 
-def display_game_state(
+def _clear_before_draw(output: str, additional_lines: int = 0) -> None:
+    """Clear terminal and draw output."""
+    _clear_lines(output.count("\n") + 1 + additional_lines)
+    print(output)
+
     mistakes: int,
     secret_word: str,
     guessed_letters: list[str],
