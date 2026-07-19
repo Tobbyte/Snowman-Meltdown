@@ -4,8 +4,8 @@
 import time
 from random import randint
 
-from ascii_art import STAGES
-from game_config import WORDS
+from ascii_art import INTRO, STAGES
+from game_config import TEXT_PADDING_LEFT, WORDS
 
 
 def play_game() -> None:
@@ -82,6 +82,26 @@ def _get_guess_from_user() -> str:
             _clear_lines(2)
             continue
         return guess
+
+
+def _draw_intro() -> None:
+    print(INTRO[0])
+    _ = input(
+        TEXT_PADDING_LEFT + "WELCOME! Press Enter to beginn the battle! ",
+    )
+    _clear_lines(INTRO[0].count("\n") + 1)
+    for stage in INTRO[1:5]:
+        _draw_wait_clear(stage, 0.8)
+    _draw_wait_clear(stage, 0.8)
+    for stage in INTRO[5:9]:
+        _draw_wait_clear(stage, 0.9)
+    _draw_wait_clear(INTRO[9], 1.8)
+
+
+def _draw_wait_clear(output: str, wait: float) -> None:
+    print(output)
+    time.sleep(wait)
+    _clear_lines(output.count("\n") + 1)
 
 
 def display_game_state(
