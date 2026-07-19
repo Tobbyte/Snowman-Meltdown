@@ -85,7 +85,7 @@ def _get_guess_from_user() -> str:
         guess = input(TEXT_PADDING_LEFT + "Guess a letter: ").lower()
         if len(guess) != 1 or not guess.isalpha():
             print(TEXT_PADDING_LEFT + "Input a single alphabetical character.")
-            sleeping = time.sleep(0.8)
+            time.sleep(0.8)
             _clear_lines(2)
             continue
         return guess
