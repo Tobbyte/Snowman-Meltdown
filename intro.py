@@ -9,7 +9,11 @@ def draw_intro() -> None:
     """Draw an ascii art intro sequence."""
     print(INTRO[0])
     _ = input(
-        TEXT_PADDING_LEFT + WELCOME_MESSAGE + "\n" + TERMINAL_WIDTH_NOTE,
+        TEXT_PADDING_LEFT * 4
+        + WELCOME_MESSAGE
+        + "\n"
+        + TERMINAL_WIDTH_NOTE
+        + "\n",
     )
     clear_lines(INTRO[0].count("\n") + 3)
     for stage in INTRO[1:5]:

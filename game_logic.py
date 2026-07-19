@@ -15,14 +15,13 @@ from game_config import (
     LOOSE_MESSAGE,
     PLAY_AGAIN_MESSAGE,
     TEXT_PADDING_LEFT,
-    WELCOME_MESSAGE,
     WIN_MESSAGE,
     WORD_DISPLAY_OUTPUT,
     WORDS,
 )
 from helpers import (
     clear_before_draw,
-    clear_screen,
+    clear_lines,
     draw_wait_clear,
     get_ab_choice,
 )
@@ -30,23 +29,18 @@ from helpers import (
 
 def play_game() -> None:
     """Start the game, orchestrate the flow."""
-    clear_screen()
-    print("\n\n")  # spacing
-
     secret_word = get_random_word()
     guessed_letters = []
     mistakes = 0
     guesses_left = len(STAGES) - 1
     user_won = False
 
-    print(TEXT_PADDING_LEFT + WELCOME_MESSAGE)
-
     render_output = _get_render_output(
         mistakes,
         secret_word,
         guessed_letters,
     )
-    clear_before_draw("\n\n\n\n" + render_output)
+    clear_before_draw(render_output, -len(render_output))
 
     while guesses_left > 0 and not _check_win(secret_word, guessed_letters):
         guess = _get_guess_from_user()
@@ -82,6 +76,7 @@ def play_game() -> None:
     yesno_prompt = "\n" + TEXT_PADDING_LEFT + PLAY_AGAIN_MESSAGE
     if get_ab_choice(yesno_prompt, "Y", "N"):
         # deliberately not clearing screen to not look frozen
+        clear_lines(render_output.count("\n") + 3)
         play_game()
 
 
