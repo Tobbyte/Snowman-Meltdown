@@ -6,7 +6,11 @@ from game_config import TEXT_PADDING_LEFT
 
 
 def clear_before_draw(output: str, additional_lines: int = 0) -> None:
-    """Clear terminal and draw output."""
+    """Clear terminal and draw output.
+
+    Removes count of lines printed, optionally takes
+    num of additional lines to clear.
+    """
     clear_lines(output.count("\n") + 1 + additional_lines)
     print(output)
 
