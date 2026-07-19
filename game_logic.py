@@ -1,14 +1,12 @@
 # ruff: noqa: S311
 """Core game logic: guess tracking, art output."""
 
-import time
 from random import choice
 
 from ascii_art import STAGES
 from game_config import TEXT_PADDING_LEFT, WORDS
 from helpers import (
     clear_before_draw,
-    clear_lines,
     clear_screen,
     draw_wait_clear,
     get_ab_choice,
@@ -100,9 +98,10 @@ def _get_guess_from_user() -> str:
     while True:
         guess = input(TEXT_PADDING_LEFT + "Guess a letter: ").lower()
         if len(guess) != 1 or not guess.isalpha():
-            print(TEXT_PADDING_LEFT + "Input a single alphabetical character.")
-            time.sleep(0.8)
-            clear_lines(2)
+            prompt = (
+                TEXT_PADDING_LEFT + "Input a single alphabetical character."
+            )
+            draw_wait_clear(prompt, 0.8, 1)
             continue
         return guess
 
