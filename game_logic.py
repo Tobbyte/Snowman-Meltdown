@@ -45,6 +45,13 @@ def play_game() -> None:
 
         guessed_letters.append(guess)
 
+        render_output = _get_render_output(
+            mistakes,
+            secret_word,
+            guessed_letters,
+        )
+        _clear_before_draw(render_output, 1)
+
         if _check_win(secret_word, guessed_letters):
             print(
                 TEXT_PADDING_LEFT
@@ -52,13 +59,6 @@ def play_game() -> None:
             )
             user_won = True
             break
-
-        render_output = _get_render_output(
-            mistakes,
-            secret_word,
-            guessed_letters,
-        )
-        _clear_before_draw(render_output, 1)
 
     if not user_won:
         print(TEXT_PADDING_LEFT + "You lost and killed the Snowman.")
