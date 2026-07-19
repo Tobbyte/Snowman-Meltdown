@@ -36,7 +36,6 @@ def play_game() -> None:
 
     print(TEXT_PADDING_LEFT + WELCOME_MESSAGE)
 
-    # count the lines printed in each run for clearing
     render_output = _get_render_output(
         mistakes,
         secret_word,

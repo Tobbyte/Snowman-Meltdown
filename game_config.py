@@ -1,7 +1,5 @@
 """Game configs."""
 
-# List of secret words
-# just for now.
 WORDS: list[str] = ["python", "git", "github", "snowman", "meltdown"]
 TEXT_PADDING_LEFT = "     "
 WIN_MESSAGE = "You win! Snowman may live until next Spring."
