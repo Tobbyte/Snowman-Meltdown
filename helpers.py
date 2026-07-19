@@ -37,8 +37,12 @@ def get_ab_choice(prompt: str, opt_a: str, opt_b: str) -> bool:
     return choice == opt_a
 
 
-def draw_wait_clear(output: str, wait: float) -> None:
+def draw_wait_clear(
+    output: str,
+    wait: float,
+    additional_lines: int = 0,
+) -> None:
     """Print and wait and clear output."""
     print(output)
     sleep(wait)
-    clear_lines(output.count("\n") + 1)
+    clear_lines(output.count("\n") + 1 + additional_lines)
