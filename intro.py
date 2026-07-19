@@ -1,7 +1,7 @@
 """Draw a into animation."""
 
 from ascii_art import INTRO
-from game_config import TEXT_PADDING_LEFT
+from game_config import TERMINAL_WIDTH_NOTE, TEXT_PADDING_LEFT, WELCOME_MESSAGE
 from helpers import clear_lines, draw_wait_clear
 
 
@@ -9,9 +9,9 @@ def draw_intro() -> None:
     """Draw an ascii art intro sequence."""
     print(INTRO[0])
     _ = input(
-        TEXT_PADDING_LEFT + "WELCOME! Press Enter to beginn the battle! ",
+        TEXT_PADDING_LEFT + WELCOME_MESSAGE + "\n" + TERMINAL_WIDTH_NOTE,
     )
-    clear_lines(INTRO[0].count("\n") + 1)
+    clear_lines(INTRO[0].count("\n") + 3)
     for stage in INTRO[1:5]:
         draw_wait_clear(stage, 0.8)
 
