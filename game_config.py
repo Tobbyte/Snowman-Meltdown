@@ -9,3 +9,8 @@ WELCOME_MESSAGE = "Welcome to Snowman Meltdown!"
 INVALID_INPUT_MESSAGE = "Input a single alphabetical character."
 GUESS_PROMPT = "Guess a letter: "
 WORD_DISPLAY_OUTPUT = "Word: "
+WELCOME_MESSAGE = "WELCOME! Press Enter to beginn the battle!\n"
+TERMINAL_WIDTH_NOTE = (
+    "<------------ Please note: Your terminal should be at "
+    "least this wide ------------>"
+)
