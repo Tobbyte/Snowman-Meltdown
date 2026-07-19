@@ -32,6 +32,11 @@ a gallows, you're melting a snowman one wrong guess at a time.
 - After each round, you're asked if you want to play again.
 
 
+## Please note
+
+Please note that your terminal should be at least 83 characters wide for the intro to display correctly.
+
+
 ## Run it
  
 ```bash
