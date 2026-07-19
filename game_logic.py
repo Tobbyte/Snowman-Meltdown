@@ -65,11 +65,11 @@ def play_game() -> None:
 
     if not user_won:
         print(TEXT_PADDING_LEFT + "You lost and killed the Snowman.")
-    if get_ab_choice(
-        TEXT_PADDING_LEFT + "Do you want to play again? (Yes) or (N)o",
-        "Y",
-        "N",
-    ):
+
+    yesno_prompt = (
+        TEXT_PADDING_LEFT + "Do you want to play again? (Yes) or (N)o"
+    )
+    if get_ab_choice(yesno_prompt, "Y", "N"):
         play_game()
 
 
