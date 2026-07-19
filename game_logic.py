@@ -16,7 +16,7 @@ def play_game() -> None:
     secret_word = get_random_word()
     guessed_letters = []
     mistakes = 0
-    guesses_left = max(len(secret_word), len(STAGES) - 1)
+    guesses_left = len(STAGES) - 1
     user_won = False
 
     print("Welcome to Snowman Meltdown!")
@@ -36,10 +36,15 @@ def play_game() -> None:
             secret_word,
         )
 
-        mistakes += 0 if guessed_right else 1
-        guesses_left -= 0 if guessed_right else 1
+        mistakes += 1 if not guessed_right else 0
+        guesses_left -= 1 if not guessed_right else 0
 
         guessed_letters.append(guess)
+
+        if _check_win(secret_word, guessed_letters):
+            print("You win! Snowman may live until next Spring.")
+            user_won = True
+            break
 
         lines_printed = 1 + display_game_state(
             mistakes,
@@ -47,10 +52,7 @@ def play_game() -> None:
             guessed_letters,
             lines_printed,
         )
-        if _check_win(secret_word, guessed_letters):
-            print("You win! Snowman may live until next Spring.")
-            user_won = True
-            break
+
     if not user_won:
         print("You lost and killed the Snowman.")
     if _get_ab_choice("Do you want to play again? (Yes) or (N)o", "Y", "N"):
