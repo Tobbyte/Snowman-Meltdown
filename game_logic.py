@@ -24,11 +24,12 @@ def play_game() -> None:
     print(TEXT_PADDING_LEFT + "Welcome to Snowman Meltdown!")
 
     # count the lines printed in each run for clearing
-    lines_printed = 1 + display_game_state(
+    render_output = _get_render_output(
         mistakes,
         secret_word,
         guessed_letters,
     )
+    _clear_before_draw("\n\n\n\n" + render_output)
 
     while guesses_left > 0 and not _check_win(secret_word, guessed_letters):
         guess = _get_guess_from_user()
@@ -52,12 +53,12 @@ def play_game() -> None:
             user_won = True
             break
 
-        lines_printed = 1 + display_game_state(
+        render_output = _get_render_output(
             mistakes,
             secret_word,
             guessed_letters,
-            lines_printed,
         )
+        _clear_before_draw(render_output, 1)
 
     if not user_won:
         print(TEXT_PADDING_LEFT + "You lost and killed the Snowman.")
@@ -128,12 +129,13 @@ def _clear_before_draw(output: str, additional_lines: int = 0) -> None:
     _clear_lines(output.count("\n") + 1 + additional_lines)
     print(output)
 
+
+def _get_render_output(
     mistakes: int,
     secret_word: str,
     guessed_letters: list[str],
-    previous_printed_lines: int = 0,
-) -> int:
-    """Display the snowman stage for the current number of mistakes."""
+) -> str:
+    """Get output of snowman stage for current number of mistakes."""
     # Build a display version of the secret word.
     display_word = ""
     for letter in secret_word:
@@ -142,13 +144,9 @@ def _clear_before_draw(output: str, additional_lines: int = 0) -> None:
         else:
             display_word += "_ "
 
-    output = (
+    return (
         f"{STAGES[mistakes]}\n" + TEXT_PADDING_LEFT + f"Word: {display_word}\n"
     )
-    if previous_printed_lines:
-        _clear_lines(previous_printed_lines)
-    print(output)
-    return output.count("\n") + 1
 
 
 def _clear_lines(num_lines: int) -> None:
