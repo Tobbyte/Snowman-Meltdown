@@ -18,7 +18,7 @@ def play_game() -> None:
     mistakes = 0
     guesses_left = len(STAGES) - 1
     user_won = False
-
+    _draw_intro()
     print("Welcome to Snowman Meltdown!")
 
     lines_printed = 1 + display_game_state(
