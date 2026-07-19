@@ -4,13 +4,14 @@
 import time
 from random import choice
 
-from ascii_art import INTRO, STAGES
+from ascii_art import STAGES
 from game_config import TEXT_PADDING_LEFT, WORDS
+from helpers import clear_before_draw, clear_lines, clear_screen, get_ab_choice
 
 
 def play_game() -> None:
     """Start the game, orchestrate the flow."""
-    _clear_screen()
+    clear_screen()
     print("\n\n")  # spacing
 
     secret_word = get_random_word()
@@ -27,7 +28,7 @@ def play_game() -> None:
         secret_word,
         guessed_letters,
     )
-    _clear_before_draw("\n\n\n\n" + render_output)
+    clear_before_draw("\n\n\n\n" + render_output)
 
     while guesses_left > 0 and not _check_win(secret_word, guessed_letters):
         guess = _get_guess_from_user()
@@ -48,7 +49,7 @@ def play_game() -> None:
             secret_word,
             guessed_letters,
         )
-        _clear_before_draw(render_output, 1)
+        clear_before_draw(render_output, 1)
 
         if _check_win(secret_word, guessed_letters):
             print(
@@ -60,7 +61,7 @@ def play_game() -> None:
 
     if not user_won:
         print(TEXT_PADDING_LEFT + "You lost and killed the Snowman.")
-    if _get_ab_choice(
+    if get_ab_choice(
         TEXT_PADDING_LEFT + "Do you want to play again? (Yes) or (N)o",
         "Y",
         "N",
@@ -95,37 +96,9 @@ def _get_guess_from_user() -> str:
         if len(guess) != 1 or not guess.isalpha():
             print(TEXT_PADDING_LEFT + "Input a single alphabetical character.")
             time.sleep(0.8)
-            _clear_lines(2)
+            clear_lines(2)
             continue
         return guess
-
-
-def draw_intro() -> None:
-    """Draw an ascii art intro sequence."""
-    print(INTRO[0])
-    _ = input(
-        TEXT_PADDING_LEFT + "WELCOME! Press Enter to beginn the battle! ",
-    )
-    _clear_lines(INTRO[0].count("\n") + 1)
-    for stage in INTRO[1:5]:
-        _draw_wait_clear(stage, 0.8)
-    _draw_wait_clear(stage, 0.8)
-    for stage in INTRO[5:9]:
-        _draw_wait_clear(stage, 0.9)
-    _draw_wait_clear(INTRO[9], 1.8)
-
-
-def _draw_wait_clear(output: str, wait: float) -> None:
-    """Print and wait and clear output."""
-    print(output)
-    time.sleep(wait)
-    _clear_lines(output.count("\n") + 1)
-
-
-def _clear_before_draw(output: str, additional_lines: int = 0) -> None:
-    """Clear terminal and draw output."""
-    _clear_lines(output.count("\n") + 1 + additional_lines)
-    print(output)
 
 
 def _get_render_output(
@@ -147,32 +120,6 @@ def _get_render_output(
     )
 
 
-def _clear_lines(num_lines: int) -> None:
-    """Delete last num_lines lines from output."""
-    for _ in range(num_lines):
-        print("\033[F\033[K", end="")
-
-
-def _clear_screen() -> None:
-    print("\033[2J\033[H", end="")
-
-
 def get_random_word() -> str:
     """Select a random word from the list."""
     return choice(WORDS)
-
-
-def _get_ab_choice(prompt: str, opt_a: str, opt_b: str) -> bool:
-    """Ask user to choose between opt_a and opt_b.
-
-    Returns True for opt_a,
-    returns False for opt_b.
-    """
-    while True:
-        choice = input(prompt).strip()
-        if choice not in (opt_a, opt_b):
-            print(TEXT_PADDING_LEFT + f'Choose "{opt_a}" or "{opt_b}": ')
-        else:
-            break
-
-    return choice == opt_a
