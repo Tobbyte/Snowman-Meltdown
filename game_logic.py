@@ -70,6 +70,7 @@ def play_game() -> None:
         TEXT_PADDING_LEFT + "Do you want to play again? (Yes) or (N)o"
     )
     if get_ab_choice(yesno_prompt, "Y", "N"):
+        # deliberately not clearing screen to not look frozen
         play_game()
 
 
